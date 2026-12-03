@@ -9,6 +9,12 @@ What it does
    - CoinGecko: price, 24h change/volume, market cap, FDV, 7-day chart
      (free public API; with COINGECKO_API_KEY it also pulls onchain
      token info + DEX pools from the Pro API).
+   - CoinGecko Pro/Analyst (key in COINGECKO_API_KEY, never committed):
+     onchain token info (GT score, holder distribution, mint/freeze
+     authority, honeypot flag, developer holding), top holders
+     (/top_holders), and pool discovery via the megafilter
+     (/onchain/pools/megafilter, Analyst tier). These fill the holder
+     concentration component that the public Solana RPC throttles.
    - GeckoTerminal (CoinGecko's free onchain API, no key): total DEX pool
      reserves + 24h volume per token — the liquidity component.
    - Solana RPC (read-only, no signing, no funds moved): token supply,
@@ -129,6 +135,44 @@ class Gecko:
                 print(f"  ! CoinGecko {path} -> {e}", file=sys.stderr)
                 return None
         return None
+
+    # -- CoinGecko Pro/Analyst onchain endpoints (need COINGECKO_API_KEY) --
+    def pro_token(self, mint: str) -> dict | None:
+        """Token data: price, FDV, market cap, total pool reserves, volume."""
+        data = self.get(f"/onchain/networks/solana/tokens/{mint}")
+        if not isinstance(data, dict):
+            return None
+        return (data.get("data") or {}).get("attributes") or None
+
+    def pro_token_info(self, mint: str) -> dict | None:
+        """Token info: GT score, holder distribution, mint/freeze authority,
+        honeypot flag, developer holding. Verified against the Pro API docs
+        (endpoint overview) and live on 3 Dec 2026."""
+        data = self.get(f"/onchain/networks/solana/tokens/{mint}/info")
+        if not isinstance(data, dict):
+            return None
+        return (data.get("data") or {}).get("attributes") or None
+
+    def pro_top_holders(self, mint: str) -> dict | None:
+        """Top holders: ranked list with address, label, amount, percentage.
+        Verified live 3 Dec 2026 (ZEREBRO top holder 46.0%)."""
+        data = self.get(f"/onchain/networks/solana/tokens/{mint}/top_holders")
+        if not isinstance(data, dict):
+            return None
+        return (data.get("data") or {}).get("attributes") or None
+
+    def pro_megafilter(self, fdv_min: int = 1_000_000, fdv_max: int = 50_000_000,
+                       vol_min: int = 100_000, page: int = 1) -> list:
+        """Megafilter (Analyst tier): pools across Solana filtered by FDV
+        and 24h volume. Verified live 3 Dec 2026."""
+        data = self.get("/onchain/pools/megafilter", {
+            "page": str(page), "networks": "solana",
+            "fdv_usd_min": str(fdv_min), "fdv_usd_max": str(fdv_max),
+            "h24_volume_usd_min": str(vol_min),
+        })
+        if not isinstance(data, dict):
+            return []
+        return data.get("data") or []
 
 
 class GeckoTerminal:
@@ -290,7 +334,7 @@ class SolanaRPC:
                 return None
         return None
 
-    def mint_facts(self, mint: str) -> dict:
+    def mint_facts(self, mint: str, skip_largest: bool = False) -> dict:
         """Supply, mint/freeze authority, top-holder concentration.
 
         Paced (2 s between the three calls): the first version fired them
@@ -302,7 +346,9 @@ class SolanaRPC:
         public RPCs it is 403/timeout) — the method is effectively
         unavailable from this environment, so concentration stays neutral
         unless a dedicated RPC is configured. GeckoTerminal has no holders
-        endpoint either (404)."""
+        endpoint either (404). Pass skip_largest=True when CoinGecko Pro
+        top_holders will supply concentration instead (faster, and it
+        avoids the long patient waits on a call that will 429 anyway)."""
         cache_dir = ROOT / "data" / "cache_rpc"
         cache_dir.mkdir(parents=True, exist_ok=True)
         cache_file = cache_dir / (mint + ".json")
@@ -334,12 +380,14 @@ class SolanaRPC:
             facts["freeze_authority"] = "unknown"
         time.sleep(RPC_PAUSE_S)
         largest = None
-        if not SolanaRPC.largest_throttled:
+        if not skip_largest and not SolanaRPC.largest_throttled:
             largest = self.call("getTokenLargestAccounts", [mint], patient=True)
             if largest is None:
                 SolanaRPC.largest_throttled = True
         if largest is None:
             facts["concentration_source"] = (
+                "skipped — CoinGecko Pro top_holders supplies it"
+                if skip_largest else
                 "public RPC throttles getTokenLargestAccounts")
         else:
             facts["concentration_source"] = "solana-rpc"
@@ -372,6 +420,81 @@ class SolanaRPC:
 
 def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
     return max(lo, min(hi, x))
+
+
+def parse_top_holders(attrs: dict | None) -> dict | None:
+    """Parse /top_holders attributes into concentration facts.
+
+    Pure function — unit-tested. Returns {"top_holder_pct",
+    "top5_share_pct", "top_holder_label", "holders_count"} or None.
+    The top-5 sum includes LP-labelled holders (a pool's own tokens);
+    the label is reported so the reason can say so."""
+    if not attrs:
+        return None
+    holders = attrs.get("holders") or []
+    if not holders:
+        return None
+    try:
+        pcts = [float(h.get("percentage") or 0) for h in holders]
+    except (TypeError, ValueError):
+        return None
+    if not pcts:
+        return None
+    return {
+        "top_holder_pct": round(pcts[0], 2),
+        "top5_share_pct": round(sum(pcts[:5]), 2),
+        "top_holder_label": holders[0].get("label"),
+        "holders_count": len(holders),
+    }
+
+
+def parse_token_info(attrs: dict | None) -> dict | None:
+    """Parse /info attributes into security facts. Pure — unit-tested.
+
+    mint_authority / freeze_authority are "yes"/"no" strings in the Pro
+    API (vs None/address in Solana RPC). Returns None when attrs is empty."""
+    if not attrs:
+        return None
+    dist = (attrs.get("holders") or {}).get("distribution_percentage") or {}
+    try:
+        dev_pct = float(attrs.get("developer_holding_percentage") or 0)
+    except (TypeError, ValueError):
+        dev_pct = 0.0
+    return {
+        "gt_score": attrs.get("gt_score"),
+        "honeypot": attrs.get("is_honeypot"),
+        "mint_authority_pro": attrs.get("mint_authority"),
+        "freeze_authority_pro": attrs.get("freeze_authority"),
+        "developer_holding_pct": dev_pct,
+        "holders_top10_pct": dist.get("top_10"),
+        "coingecko_coin_id": attrs.get("coingecko_coin_id"),
+    }
+
+
+def parse_megafilter_pools(rows: list | None) -> list[dict]:
+    """Parse megafilter pool rows into discovery candidates.
+
+    Pure — unit-tested. Each row: base-token mint (from the
+    relationship id "solana_<mint>"), pool name, FDV, reserve, 24h
+    volume, DEX."""
+    out: list[dict] = []
+    for r in rows or []:
+        attrs = (r or {}).get("attributes") or {}
+        rel = ((r or {}).get("relationships") or {}).get("base_token") or {}
+        token_id = (rel.get("data") or {}).get("id", "")
+        mint = token_id.replace("solana_", "") if token_id.startswith("solana_") else ""
+        if not mint:
+            continue
+        vol = (attrs.get("volume_usd") or {}).get("h24")
+        out.append({
+            "mint": mint,
+            "name": attrs.get("name"),
+            "fdv_usd": attrs.get("fdv_usd"),
+            "reserve_usd": attrs.get("reserve_in_usd"),
+            "volume_24h_usd": float(vol) if vol is not None else None,
+            "dex": attrs.get("dex_id") or attrs.get("dex"),
+        })
+    return out
 
 
 def score_liquidity(liq: dict | None) -> tuple[float, list[str]]:
@@ -408,14 +531,15 @@ def score_token(market: dict, vol_7d_pct: float | None, chain: dict,
 
     Components (weights sum to 100):
     - size 20: market cap — long-tail sweet spot $10M-$5B scores best.
-    - stability 20: 7-day volatility — calmer is safer.
-    - momentum 15: |24h move| — sharp spikes are a warning, not a buy signal.
-    - concentration 10: top-holder share from Solana largest accounts.
-      (Down-weighted from 20: the public RPC throttles this call, so it is
-      often unknown — a component that is usually neutral must not dominate.)
-    - mint safety 15: renounced mint + no freeze authority.
-    - liquidity 20: DEX pool depth + 24h volume from GeckoTerminal
-      (free, no key) — replaces the Pro-only onchain pool data.
+    - stability 15: 7-day volatility — calmer is safer.
+    - momentum 10: |24h move| — sharp spikes are a warning, not a buy signal.
+    - concentration 20: top-holder share — from CoinGecko Pro top_holders
+      when an Analyst key is present (filled 10/10 in the Dec 2026 run),
+      else Solana largest accounts, else neutral. Restored to full weight
+      now that the data is real: a 46% top holder is a hard signal.
+    - mint safety 15: renounced mint + no freeze authority (+ honeypot flag).
+    - liquidity 20: DEX pool depth + 24h volume — CoinGecko Pro onchain
+      token data when a key is present, GeckoTerminal (free) as fallback.
     """
     reasons: list[str] = []
     mcap = market.get("market_cap") or 0
@@ -460,7 +584,7 @@ def score_token(market: dict, vol_7d_pct: float | None, chain: dict,
     elif abs(chg24) >= 8:
         reasons.append(f"24h move {chg24:+.1f}% — notable")
 
-    # concentration (onchain, Solana)
+    # concentration (onchain: CoinGecko Pro top_holders, else Solana RPC)
     top = chain.get("top_holder_pct")
     if top is None:
         concentration = 50.0
@@ -475,7 +599,12 @@ def score_token(market: dict, vol_7d_pct: float | None, chain: dict,
         reasons.append(f"top holder owns {top}% of supply")
     else:
         concentration = 20.0
-        reasons.append(f"top holder owns {top}% of supply — concentrated")
+        label = chain.get("top_holder_label")
+        label_note = f" (labelled {label})" if label else ""
+        reasons.append(f"top holder owns {top}% of supply{label_note} — concentrated")
+    top5 = chain.get("top5_share_pct")
+    if top5 is not None and top5 > 50:
+        reasons.append(f"top 5 holders own {top5}% of supply")
 
     # mint safety (onchain, Solana)
     mint_safety = 50.0
@@ -496,13 +625,19 @@ def score_token(market: dict, vol_7d_pct: float | None, chain: dict,
             mint_safety -= 25
             reasons.append("freeze authority live — accounts can be frozen")
     mint_safety = clamp(mint_safety)
+    if chain.get("honeypot") == "yes":
+        mint_safety = clamp(mint_safety - 25)
+        reasons.append("flagged as a honeypot by CoinGecko token info")
+    dev = chain.get("developer_holding_pct")
+    if dev and dev > 10:
+        reasons.append(f"developer still holds {dev:.1f}% of supply")
 
     liq_score, liq_reasons = score_liquidity(liquidity)
     reasons += liq_reasons
 
     score = round(
-        0.20 * size + 0.20 * stability + 0.15 * momentum
-        + 0.10 * concentration + 0.15 * mint_safety + 0.20 * liq_score,
+        0.20 * size + 0.15 * stability + 0.10 * momentum
+        + 0.20 * concentration + 0.15 * mint_safety + 0.20 * liq_score,
         1,
     )
     verdict = "WATCH" if score >= 70 else ("CAUTION" if score >= 45 else "AVOID")
@@ -570,10 +705,13 @@ def screen_token(gecko: Gecko, rpc: SolanaRPC, gt: GeckoTerminal, entry: dict) -
     chain: dict = {"mint": mint}
     onchain_pools = None
     liquidity = None
+    liquidity_source = "geckoterminal-free"
     if mint:
-        chain.update(rpc.mint_facts(mint))
-        # Free onchain liquidity from GeckoTerminal — no key needed. This is
-        # the replacement for the Pro-only CoinGecko onchain endpoints.
+        # With an Analyst key, CoinGecko Pro top_holders supplies holder
+        # concentration — skip the RPC call that the public endpoint
+        # throttles (and its long patient waits) for every token.
+        chain.update(rpc.mint_facts(mint, skip_largest=gecko.has_key))
+        # Free onchain liquidity from GeckoTerminal — no key needed.
         liquidity = gt.token_liquidity(mint)
         top_pool = gt.top_pool(mint)
         if top_pool:
@@ -584,18 +722,55 @@ def screen_token(gecko: Gecko, rpc: SolanaRPC, gt: GeckoTerminal, entry: dict) -
                 "volume_24h_usd": top_pool.get("volume_24h_usd"),
             }
         if gecko.has_key:
-            # Pro-only endpoints: token info + top DEX pools for this mint.
-            info = gecko.get(f"/onchain/networks/solana/tokens/{mint}")
-            pools = gecko.get(f"/onchain/networks/solana/tokens/{mint}/pools")
+            # CoinGecko Pro/Analyst onchain endpoints (verified live
+            # 3 Dec 2026): token info, top holders, token data. Pro data
+            # replaces the free sources where it is better; GeckoTerminal
+            # stays as the fallback if a Pro call returns nothing.
+            info = parse_token_info(gecko.pro_token_info(mint))
             if info:
-                attrs = ((info.get("data") or {}).get("attributes") or {})
-                chain["onchain_price_usd"] = attrs.get("price_usd")
-                chain["onchain_fdv_usd"] = attrs.get("fdv_usd")
-                chain["onchain_market_cap_usd"] = attrs.get("market_cap_usd")
+                chain["gt_score"] = info["gt_score"]
+                chain["honeypot"] = info["honeypot"]
+                chain["developer_holding_pct"] = info["developer_holding_pct"]
+                chain["holders_top10_pct"] = info["holders_top10_pct"]
+                # The public RPC often leaves mint/freeze authority
+                # "unknown" (dropped calls); Pro token info is the
+                # authoritative backup: "no" = renounced/absent.
+                for rpc_key, pro_key in (("mint_authority", "mint_authority_pro"),
+                                         ("freeze_authority", "freeze_authority_pro")):
+                    if chain.get(rpc_key) == "unknown":
+                        val = info[pro_key]
+                        chain[rpc_key] = None if val == "no" else (
+                            "live" if val == "yes" else "unknown")
+            holders = parse_top_holders(gecko.pro_top_holders(mint))
+            if holders:
+                chain.update(holders)
+                chain["concentration_source"] = "coingecko-pro-top-holders"
+            pro = gecko.pro_token(mint)
+            if pro:
+                chain["onchain_price_usd"] = pro.get("price_usd")
+                chain["onchain_fdv_usd"] = pro.get("fdv_usd")
+                chain["onchain_market_cap_usd"] = pro.get("market_cap_usd")
+                reserve = pro.get("total_reserve_in_usd")
+                if reserve is not None:
+                    try:
+                        vol24 = (pro.get("volume_usd") or {}).get("h24")
+                        liquidity = {
+                            "reserve_usd": float(reserve),
+                            "volume_24h_usd": float(vol24) if vol24 is not None else None,
+                            "fdv_usd": pro.get("fdv_usd"),
+                            "market_cap_usd": pro.get("market_cap_usd"),
+                            "price_usd": pro.get("price_usd"),
+                            "coingecko_coin_id": pro.get("coingecko_coin_id"),
+                        }
+                        liquidity_source = "coingecko-pro-onchain"
+                    except (TypeError, ValueError):
+                        pass
+            pools = gecko.get(f"/onchain/networks/solana/tokens/{mint}/pools")
             if pools:
                 top = ((pools.get("data") or [{}])[0].get("attributes") or {})
                 onchain_pools = {
                     "dex": top.get("dex"),
+                    "name": top.get("name"),
                     "reserve_usd": top.get("reserve_in_usd"),
                     "volume_24h_usd": ((top.get("volume_usd") or {}).get("h24")),
                 }
@@ -610,7 +785,7 @@ def screen_token(gecko: Gecko, rpc: SolanaRPC, gt: GeckoTerminal, entry: dict) -
         "id": coin_id, "symbol": symbol, "name": entry.get("name", coin_id),
         "mint": mint, "market": market, "volatility_7d_pct": vol7,
         "chain": chain, "onchain_pools": onchain_pools,
-        "liquidity": liquidity, **result,
+        "liquidity": liquidity, "liquidity_source": liquidity_source, **result,
     }
 
 
@@ -662,8 +837,12 @@ def filter_longtail(rows: list[dict], seen_ids: set | None = None) -> list[dict]
 
 
 def discover_longtail(gecko: Gecko, gt: GeckoTerminal, n: int) -> list[dict]:
-    """Find N genuinely long-tail Solana tokens from two free sources.
+    """Find N genuinely long-tail Solana tokens.
 
+    With a Pro/Analyst key, first source is the CoinGecko megafilter
+    (Analyst tier): Solana pools with FDV $1M–$50M and 24h volume
+    ≥ $100k, resolved to CoinGecko ids via the Pro token endpoint.
+    Free fallbacks (no key needed):
     1. CoinGecko /coins/markets, solana-ecosystem, market-cap pages 3–5 —
        the $1M–$50M band with real volume (filter_longtail).
     2. GeckoTerminal trending pools — what is actually trading right now;
@@ -673,6 +852,26 @@ def discover_longtail(gecko: Gecko, gt: GeckoTerminal, n: int) -> list[dict]:
     selection is auditable."""
     seen = {w["id"] for w in WATCHLIST}
     found: list[dict] = []
+    if gecko.has_key:
+        # Analyst-tier megafilter first: same FDV/volume band, straight
+        # from CoinGecko's onchain data (verified live 3 Dec 2026).
+        for cand in parse_megafilter_pools(gecko.pro_megafilter()):
+            if len(found) >= n:
+                break
+            pro = gecko.pro_token(cand["mint"])
+            cid = (pro or {}).get("coingecko_coin_id")
+            if not cid or cid in seen or cid in {f["id"] for f in found}:
+                continue
+            try:
+                mcap = float((pro or {}).get("market_cap_usd") or 0)
+            except (TypeError, ValueError):
+                mcap = 0.0
+            found.append({"id": cid,
+                          "symbol": (pro or {}).get("symbol") or cand["name"] or cid,
+                          "name": (pro or {}).get("name") or cand["name"] or cid,
+                          "market_cap": mcap,
+                          "total_volume": cand["volume_24h_usd"] or 0,
+                          "mint": cand["mint"], "source": "coingecko-megafilter"})
     for page in (3, 4, 5):
         rows = gecko.get("/coins/markets", {
             "vs_currency": "usd", "category": "solana-ecosystem",
@@ -744,6 +943,18 @@ def render_dashboard(report: dict, out: Path) -> Path:
         + "".join(f"<li>{r}</li>" for r in t["reasons"]) + "</ul>"
         for t in report["tokens"]
     )
+    if report.get("coingecko") == "pro-key-analyst":
+        footer = ("Data by CoinGecko API · Pool liquidity by CoinGecko Pro onchain "
+                  "(GeckoTerminal fallback) · Holder concentration by CoinGecko "
+                  "Pro top_holders · Solana data via public JSON-RPC (read-only) · "
+                  "LongTail Sentinel never trades, signs or moves funds.")
+    else:
+        footer = ("Data by CoinGecko API · Pool liquidity by GeckoTerminal (free, no key) · "
+                  "Solana data via public JSON-RPC (read-only) · "
+                  "LongTail Sentinel never trades, signs or moves funds.")
+    pool_note = ("total DEX liquidity from CoinGecko Pro onchain data "
+                 "(GeckoTerminal fallback)") if report.get("coingecko") == "pro-key-analyst" \
+        else "total DEX liquidity from GeckoTerminal (free, no key)"
     html = f"""<!doctype html><html><head><meta charset=utf-8>
 <title>LongTail Sentinel — Solana long-tail screen {report['generated_at'][:10]}</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#111}}
@@ -753,12 +964,10 @@ table{{border-collapse:collapse;width:100%}}th,td{{border-bottom:1px solid #ddd;
 <body><h1>🛰️ LongTail Sentinel</h1>
 <p>Due-diligence screen for Solana long-tail tokens. Every figure below comes from
 live CoinGecko + GeckoTerminal + Solana RPC data — nothing invented. Pool reserve is
-total DEX liquidity from GeckoTerminal (free, no key). Generated {report['generated_at'][:16].replace('T', ' ')} UTC.</p>
+{pool_note}. Generated {report['generated_at'][:16].replace('T', ' ')} UTC.</p>
 <table><tr><th>Token</th><th>Price</th><th>24h</th><th>Market cap</th><th>Pool reserve</th><th>7d vol</th><th>Verdict</th></tr>{rows}</table>
 <h2>Decision log — why each verdict</h2>{reasons}
-<footer>Data by CoinGecko API · Pool liquidity by GeckoTerminal (free, no key) ·
-Solana data via public JSON-RPC (read-only) ·
-LongTail Sentinel never trades, signs or moves funds.</footer></body></html>"""
+<footer>{footer}</footer></body></html>"""
     path = out / "dashboard.html"
     path.write_text(html)
     return path
@@ -771,8 +980,13 @@ def render_brief(report: dict) -> str:
         "Screen of Solana long-tail tokens. Scores 0–100 (higher = safer to watch).",
         "Data: CoinGecko API (price, market cap, FDV, 7d chart) + Solana RPC "
         "(supply, mint/freeze authority, largest holders).",
-        "",
     ]
+    if report.get("coingecko") == "pro-key-analyst":
+        lines.append(
+            "Pro onchain data (Analyst key): CoinGecko top holders, token info "
+            "(GT score, honeypot, developer holding), pool reserves, and "
+            "megafilter discovery.")
+    lines.append("")
     for t in report["tokens"]:
         m = t["market"]
         liq = t.get("liquidity") or {}
@@ -821,7 +1035,12 @@ def main() -> int:
         rpc = SolanaRPC()
         gt = GeckoTerminal(ROOT / "data" / "cache_gt")
         print(f"CoinGecko mode: {'Pro key (onchain enabled)' if gecko.has_key else 'free public API (onchain endpoints skipped)'}")
-        print("Pool liquidity: GeckoTerminal (free, no key)")
+        if gecko.has_key:
+            print("Pool liquidity: CoinGecko Pro onchain (GeckoTerminal fallback)")
+            print("Holder concentration: CoinGecko Pro top_holders")
+        else:
+            print("Pool liquidity: GeckoTerminal (free, no key)")
+            print("Holder concentration: Solana RPC (often throttled)")
         entries = list(WATCHLIST)
         if args.top:
             entries += discover(gecko, args.top)
@@ -841,8 +1060,11 @@ def main() -> int:
         tokens.sort(key=lambda t: t["score"] if t.get("score") is not None else -1,
                     reverse=True)
         report = {"generated_at": now, "mode": "live",
-                  "coingecko": "pro-key" if gecko.has_key else "free-public",
-                  "liquidity_source": "geckoterminal-free",
+                  "coingecko": "pro-key-analyst" if gecko.has_key else "free-public",
+                  "liquidity_source": ("coingecko-pro-onchain" if gecko.has_key
+                                       else "geckoterminal-free"),
+                  "concentration_source": ("coingecko-pro-top-holders" if gecko.has_key
+                                           else "solana-rpc"),
                   "discovered": discovered,
                   "tokens": tokens}
 

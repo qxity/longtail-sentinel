@@ -1,58 +1,74 @@
 [
   {
-    "id": "frax-share",
-    "symbol": "frax",
-    "name": "Frax (prev. FXS)",
-    "market_cap": 21565273,
-    "total_volume": 281104
+    "id": "quantum-inu-2",
+    "symbol": "QI",
+    "name": "Quantum Inu",
+    "market_cap": 1509651.67281681,
+    "total_volume": 3604774.99539377,
+    "mint": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+    "source": "coingecko-megafilter"
   },
   {
-    "id": "openai-republic-pre-ipo",
-    "symbol": "preopai",
-    "name": "OpenAI (Republic Pre-IPO)",
-    "market_cap": 21230869,
-    "total_volume": 835743
+    "id": "dogwifjob",
+    "symbol": "JOB",
+    "name": "DogWifJob",
+    "market_cap": 5368938.06661319,
+    "total_volume": 1621441.40278465,
+    "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+    "source": "coingecko-megafilter"
   },
   {
-    "id": "magic-eden",
-    "symbol": "me",
-    "name": "Magic Eden",
-    "market_cap": 20889282,
-    "total_volume": 3285538
+    "id": "quantus",
+    "symbol": "QTC",
+    "name": "Quantus",
+    "market_cap": 20373062.8137534,
+    "total_volume": 7657946.57964818,
+    "mint": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
+    "source": "coingecko-megafilter"
+  },
+  {
+    "id": "float",
+    "symbol": "FLOAT",
+    "name": "FLOAT",
+    "market_cap": 1291482.48793947,
+    "total_volume": 207291.385589867,
+    "mint": "Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr",
+    "source": "coingecko-megafilter"
+  },
+  {
+    "id": "ni-hao-cat-2",
+    "symbol": "mihao",
+    "name": "ni hao cat",
+    "market_cap": 3572795.49731236,
+    "total_volume": 893447.321921966,
+    "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+    "source": "coingecko-megafilter"
+  },
+  {
+    "id": "pippin",
+    "symbol": "pippin",
+    "name": "Pippin",
+    "market_cap": 12478265.0745517,
+    "total_volume": 602662.220938102,
+    "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+    "source": "coingecko-megafilter"
+  },
+  {
+    "id": "baton-3",
+    "symbol": "baton",
+    "name": "baton",
+    "market_cap": 4368954.75415097,
+    "total_volume": 169619.863452473,
+    "mint": "Hg5Ja55T5wESq4vyFoiVCMeHXtGyVA69X2UHq8hgpump",
+    "source": "coingecko-megafilter"
   },
   {
     "id": "neet",
     "symbol": "neet",
-    "name": "Not in Employment, Education, or Training",
-    "market_cap": 20667601,
-    "total_volume": 1381472
-  },
-  {
-    "id": "quantus",
-    "symbol": "qtc",
-    "name": "Quantus",
-    "market_cap": 20586391,
-    "total_volume": 18391898
-  },
-  {
-    "id": "zylo-ecosystem",
-    "symbol": "zylo",
-    "name": "Zylo Ecosystem",
-    "market_cap": 20572946,
-    "total_volume": 127764
-  },
-  {
-    "id": "home",
-    "symbol": "home",
-    "name": "HOME",
-    "market_cap": 18700368,
-    "total_volume": 2836944
-  },
-  {
-    "id": "carv",
-    "symbol": "carv",
-    "name": "CARV",
-    "market_cap": 17514689,
-    "total_volume": 997776
+    "name": "NotInEmploymentEducationTraining",
+    "market_cap": 20981102.9480412,
+    "total_volume": 561346.424865661,
+    "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+    "source": "coingecko-megafilter"
   }
 ]

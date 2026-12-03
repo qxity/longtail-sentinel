@@ -2,92 +2,93 @@
 
 Screen of Solana long-tail tokens. Scores 0–100 (higher = safer to watch).
 Data: CoinGecko API (price, market cap, FDV, 7d chart) + Solana RPC (supply, mint/freeze authority, largest holders).
+Pro onchain data (Analyst key): CoinGecko top holders, token info (GT score, honeypot, developer holding), pool reserves, and megafilter discovery.
 
-## ZEREBRO — WATCH 84.9/100
-Price $0.0208 · 24h -0.1% · mcap $20,810,562 · FDV $20,810,562 · 7d volatility 8.7% · pool reserve $1,499,201 (GeckoTerminal)
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+## ZCAT — WATCH 79.6/100
+Price $0.0200 · 24h -5.4% · mcap $19,270,560 · FDV $19,270,560 · 7d volatility 19.05% · pool reserve $474,455 (GeckoTerminal)
+- 7d volatility 19.1% — choppy
 - mint authority renounced — supply cannot be inflated
 - no freeze authority — holders cannot be frozen
 
-## ZCAT — WATCH 71.4/100
-Price $0.0208 · 24h +7.7% · mcap $20,080,893 · FDV $20,080,893 · 7d volatility 18.93% · pool reserve $479,269 (GeckoTerminal)
-- 7d volatility 18.9% — choppy
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+## ZEREBRO — WATCH 75.3/100
+Price $0.0210 · 24h +0.4% · mcap $20,982,385 · FDV $20,982,385 · 7d volatility 8.76% · pool reserve $1,508,661 (GeckoTerminal)
+- top holder owns 46.0% of supply — concentrated
+- top 5 holders own 63.3% of supply
 - mint authority renounced — supply cannot be inflated
 - no freeze authority — holders cannot be frozen
 
-## ELON — CAUTION 66.7/100
-Price $0.00000002 · 24h -3.1% · mcap $15,023,611 · FDV $15,023,611 · 7d volatility 10.57% · pool reserve $218,793 (GeckoTerminal)
-- 7d volatility 10.6% — choppy
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+## STONK — WATCH 74.2/100
+Price $0.0570 · 24h +14.4% · mcap $43,524,889 · FDV $43,524,889 · 7d volatility 42.76% · pool reserve $2,551,492 (GeckoTerminal)
+- 7d volatility 42.8% — very choppy
+- 24h move +14.4% — notable
+- mint authority renounced — supply cannot be inflated
+- no freeze authority — holders cannot be frozen
+- 24h volume $32,925,987 is >5x pool reserves — rotation/wash risk
+
+## CLAUDIA — CAUTION 66.0/100
+Price $0.0108 · 24h -25.1% · mcap $10,206,059 · FDV $10,206,059 · 7d volatility 70.57% · pool reserve $391,355 (GeckoTerminal)
+- 7d volatility 70.6% — very choppy
+- 24h move -25.1% — sharp move, verify the cause
+- mint authority renounced — supply cannot be inflated
+- no freeze authority — holders cannot be frozen
+- 24h volume $4,403,572 is >5x pool reserves — rotation/wash risk
+
+## SI — CAUTION 66.0/100
+Price $0.0203 · 24h +32.8% · mcap $20,258,799 · FDV $20,258,799 · 7d volatility 42.75% · pool reserve $399,411 (GeckoTerminal)
+- 7d volatility 42.8% — very choppy
+- 24h move +32.8% — sharp move, verify the cause
+- mint authority renounced — supply cannot be inflated
+- no freeze authority — holders cannot be frozen
+- 24h volume $4,032,245 is >5x pool reserves — rotation/wash risk
+
+## ELON — CAUTION 63.9/100
+Price $0.00000002 · 24h -3.5% · mcap $15,049,610 · FDV $15,049,610 · 7d volatility 10.35% · pool reserve $219,542 (GeckoTerminal)
+- 7d volatility 10.3% — choppy
+- top holder owns 24.42% of supply
+- top 5 holders own 55.65% of supply
 - mint authority still live — new tokens can be minted
 - no freeze authority — holders cannot be frozen
 
-## MPLX — CAUTION 59.4/100
-Price $0.0466 · 24h -8.6% · mcap $21,950,620 · FDV $46,644,107 · 7d volatility 21.63% · pool reserve $1,310,638 (GeckoTerminal)
+## MPLX — CAUTION 63.7/100
+Price $0.0470 · 24h -9.4% · mcap $22,119,717 · FDV $47,003,431 · 7d volatility 21.34% · pool reserve $1,320,714 (GeckoTerminal)
 - only 47% of FDV circulating — unlock overhang
-- 7d volatility 21.6% — very choppy
-- 24h move -8.6% — notable
-- holder concentration unknown (public RPC throttles getTokenLargestAccounts)
-- mint/freeze authority unknown (Solana RPC unavailable)
+- 7d volatility 21.3% — very choppy
+- 24h move -9.4% — notable
+- top 5 holders own 55.05% of supply
+- mint authority still live — new tokens can be minted
+- no freeze authority — holders cannot be frozen
 
-## CLAUDIA — CAUTION 56.9/100
-Price $0.0113 · 24h -20.1% · mcap $10,707,133 · FDV $10,707,133 · 7d volatility 69.84% · pool reserve $384,542 (GeckoTerminal)
-- 7d volatility 69.8% — very choppy
-- 24h move -20.1% — sharp move, verify the cause
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+## JELLYKIT — CAUTION 50.0/100
+Price $0.00016442 · 24h — · mcap $158,267 · FDV $158,267 · 7d volatility 63.19% · pool reserve $24,337 (GeckoTerminal)
+- micro-cap $158,267 — thin, easy to move
+- 7d volatility 63.2% — very choppy
 - mint authority renounced — supply cannot be inflated
 - no freeze authority — holders cannot be frozen
-- 24h volume $4,443,498 is >5x pool reserves — rotation/wash risk
+- very thin pool reserves $24,337 — easy to move / rug risk
+- 24h volume $2,641,502 is >5x pool reserves — rotation/wash risk
+- 24h volume $877,009 exceeds market cap — wash/rotation risk
 
-## SI — CAUTION 54.0/100
-Price $0.0194 · 24h +27.0% · mcap $19,266,456 · FDV $19,266,456 · 7d volatility 43.09% · pool reserve $375,183 (GeckoTerminal)
-- 7d volatility 43.1% — very choppy
-- 24h move +27.0% — sharp move, verify the cause
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+## PQC — CAUTION 49.0/100
+Price $0.00043476 · 24h +1319.3% · mcap $415,922 · FDV $415,922 · 7d volatility 321.19% · pool reserve $43,722 (GeckoTerminal)
+- micro-cap $415,922 — thin, easy to move
+- 7d volatility 321.2% — very choppy
+- 24h move +1319.3% — sharp move, verify the cause
 - mint authority renounced — supply cannot be inflated
 - no freeze authority — holders cannot be frozen
-- 24h volume $3,941,630 is >5x pool reserves — rotation/wash risk
+- thin pool reserves $43,722 — price moves easily
+- 24h volume $2,655,379 is >5x pool reserves — rotation/wash risk
+- 24h volume $2,946,979 exceeds market cap — wash/rotation risk
 
-## STONK — CAUTION 50.5/100
-Price $0.0616 · 24h +29.2% · mcap $46,953,690 · FDV $46,953,690 · 7d volatility 40.85% · pool reserve $2,640,114 (GeckoTerminal)
-- 7d volatility 40.9% — very choppy
-- 24h move +29.2% — sharp move, verify the cause
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
-- mint/freeze authority unknown (Solana RPC unavailable)
-- 24h volume $32,588,263 is >5x pool reserves — rotation/wash risk
-
-## BLESS — AVOID 44.3/100
-Price $0.0120 · 24h -22.8% · mcap $22,072,191 · FDV $119,848,521 · 7d volatility 28.72% · pool reserve $5,297 (GeckoTerminal)
+## BLESS — CAUTION 47.9/100
+Price $0.0122 · 24h -20.4% · mcap $22,549,870 · FDV $122,442,243 · 7d volatility 27.65% · pool reserve $5,297 (GeckoTerminal)
 - only 18% of FDV circulating — unlock overhang
-- 7d volatility 28.7% — very choppy
-- 24h move -22.8% — sharp move, verify the cause
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
+- 7d volatility 27.6% — very choppy
+- 24h move -20.4% — sharp move, verify the cause
+- top holder owns 30.0% of supply
+- top 5 holders own 79.58% of supply
 - mint authority renounced — supply cannot be inflated
 - no freeze authority — holders cannot be frozen
 - very thin pool reserves $5,297 — easy to move / rug risk
-
-## JELLYKIT — AVOID 39.5/100
-Price $0.00015798 · 24h — · mcap $152,024 · FDV $152,024 · 7d volatility 61.42% · pool reserve $24,197 (GeckoTerminal)
-- micro-cap $152,024 — thin, easy to move
-- 7d volatility 61.4% — very choppy
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
-- mint/freeze authority unknown (Solana RPC unavailable)
-- very thin pool reserves $24,197 — easy to move / rug risk
-- 24h volume $2,899,354 is >5x pool reserves — rotation/wash risk
-- 24h volume $907,308 exceeds market cap — wash/rotation risk
-
-## PQC — AVOID 37.0/100
-Price $0.0004786 · 24h +1516.0% · mcap $457,846 · FDV $457,846 · 7d volatility 326.95% · pool reserve $43,911 (GeckoTerminal)
-- micro-cap $457,846 — thin, easy to move
-- 7d volatility 326.9% — very choppy
-- 24h move +1516.0% — sharp move, verify the cause
-- holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))
-- mint authority renounced — supply cannot be inflated
-- no freeze authority — holders cannot be frozen
-- thin pool reserves $43,911 — price moves easily
-- 24h volume $2,570,155 is >5x pool reserves — rotation/wash risk
-- 24h volume $3,166,878 exceeds market cap — wash/rotation risk
 
 ---
 Data by CoinGecko API. Solana data via public JSON-RPC (read-only).

@@ -6,18 +6,20 @@ table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;pad
 .muted{color:#666;font-size:.85em}footer{color:#666;font-size:.85em;margin-top:24px}</style></head>
 <body><h1>🛰️ LongTail Sentinel</h1>
 <p>Due-diligence screen for Solana long-tail tokens. Every figure below comes from
-live CoinGecko + Solana RPC data — nothing invented. Generated 2026-12-03T15:22:17.047933+00:00.</p>
-<table><tr><th>Token</th><th>Price</th><th>24h</th><th>Market cap</th><th>7d vol</th><th>Verdict</th></tr><tr><td><b>SAFE</b><br><span class=muted>Sample Safe</span></td>
-        <td>$12.5</td>
+live CoinGecko + GeckoTerminal + Solana RPC data — nothing invented. Pool reserve is
+total DEX liquidity from GeckoTerminal (free, no key). Generated 2026-12-03 16:45 UTC.</p>
+<table><tr><th>Token</th><th>Price</th><th>24h</th><th>Market cap</th><th>Pool reserve</th><th>7d vol</th><th>Verdict</th></tr><tr><td><b>SAFE</b><br><span class=muted>Sample Safe</span></td>
+        <td>$12.50</td>
         <td>+2.1%</td>
         <td>$800,000,000</td>
+        <td>—</td>
         <td>4.2%</td>
-        <td><span class="badge watch">WATCH 91.7</span></td></tr><tr><td><b>RISK</b><br><span class=muted>Sample Risky</span></td>
+        <td><span class="badge watch">WATCH 83.7</span></td></tr><tr><td><b>RISK</b><br><span class=muted>Sample Risky</span></td>
         <td>$0.004</td>
         <td>-22.4%</td>
         <td>$3,000,000</td>
+        <td>—</td>
         <td>28.5%</td>
-        <td><span class="badge avoid">AVOID 14.3</span></td></tr></table>
-<h2>Decision log — why each verdict</h2><h3>SAFE — WATCH (91.7/100)</h3><ul><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li></ul><h3>RISK — AVOID (14.3/100)</h3><ul><li>micro-cap $3,000,000 — thin, easy to move</li><li>only 8% of FDV circulating — unlock overhang</li><li>7d volatility 28.5% — very choppy</li><li>24h move -22.4% — sharp move, verify the cause</li><li>top holder owns 42.0% of supply — concentrated</li><li>mint authority still live — new tokens can be minted</li><li>freeze authority live — accounts can be frozen</li><li>24h volume $9,000,000 exceeds market cap — wash/rotation risk</li></ul>
-<footer>Data by CoinGecko API · Solana data via public JSON-RPC (read-only) ·
-LongTail Sentinel never trades, signs or moves funds.</footer></body></html>
+        <td><span class="badge avoid">AVOID 21.0</span></td></tr></table>
+<h2>Decision log — why each verdict</h2><h3>SAFE — WATCH (83.7/100)</h3><ul><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li><li>onchain pool liquidity unknown (GeckoTerminal unavailable)</li></ul><h3>RISK — AVOID (21.0/100)</h3><ul><li>micro-cap $3,000,000 — thin, easy to move</li><li>only 8% of FDV circulating — unlock overhang</li><li>7d volatility 28.5% — very choppy</li><li>24h move -22.4% — sharp move, verify the cause</li><li>top holder owns 42.0% of supply — concentrated</li><li>top 5 holders own 71.0% of supply</li><li>mint authority still live — new tokens can be minted</li><li>freeze authority live — accounts can be frozen</li><li>onchain pool liquidity unknown (GeckoTerminal unavailable)</li><li>24h volume $9,000,000 exceeds market cap — wash/rotation risk</li></ul>
+<footer>Data by CoinGecko API · Pool liquidity by GeckoTerminal (free, no key) · Solana data via public JSON-RPC (read-only) · LongTail Sentinel never trades, signs or moves funds.</footer></body></html>

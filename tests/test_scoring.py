@@ -5,7 +5,9 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from main import filter_longtail, score_liquidity, score_token, volatility_7d  # noqa: E402
+from main import (filter_longtail, parse_megafilter_pools, parse_token_info,
+                  parse_top_holders, score_liquidity, score_token,
+                  volatility_7d)  # noqa: E402
 
 
 def load_fixture():
@@ -87,6 +89,89 @@ class TestScoring(unittest.TestCase):
         ]
         out = filter_longtail(rows)
         self.assertEqual([o["id"] for o in out], ["a"])
+
+    # -- CoinGecko Pro/Analyst parsers (verified live 3 Dec 2026) --
+    def test_parse_top_holders_zerebro(self):
+        attrs = {"holders": [
+            {"rank": 1, "address": "A", "label": None, "amount": "459999980.0",
+             "percentage": "46.0025", "value": "9632701.71"},
+            {"rank": 2, "address": "B", "label": None, "amount": "62289034.07",
+             "percentage": "6.2292", "value": "1304373.29"},
+            {"rank": 3, "address": "C", "label": "LP", "amount": "49938759.47",
+             "percentage": "4.9941", "value": "1045750.42"},
+            {"rank": 4, "address": "D", "label": None, "amount": "31441170.15",
+             "percentage": "3.1443", "value": "658398.75"},
+            {"rank": 5, "address": "E", "label": None, "amount": "29347573.91",
+             "percentage": "2.9349", "value": "614557.47"},
+        ]}
+        out = parse_top_holders(attrs)
+        self.assertEqual(out["top_holder_pct"], 46.0)
+        self.assertAlmostEqual(out["top5_share_pct"], 63.3, places=1)
+        self.assertIsNone(out["top_holder_label"])
+
+    def test_parse_top_holders_empty_is_none(self):
+        self.assertIsNone(parse_top_holders(None))
+        self.assertIsNone(parse_top_holders({"holders": []}))
+
+    def test_parse_token_info(self):
+        attrs = {"gt_score": 89.19, "is_honeypot": "unknown",
+                 "mint_authority": "no", "freeze_authority": "no",
+                 "developer_holding_percentage": "0.0",
+                 "coingecko_coin_id": "zerebro",
+                 "holders": {"count": 52152,
+                             "distribution_percentage": {"top_10": "74.7566"}}}
+        out = parse_token_info(attrs)
+        self.assertEqual(out["gt_score"], 89.19)
+        self.assertEqual(out["mint_authority_pro"], "no")
+        self.assertEqual(out["holders_top10_pct"], "74.7566")
+        self.assertEqual(out["developer_holding_pct"], 0.0)
+
+    def test_parse_token_info_empty_is_none(self):
+        self.assertIsNone(parse_token_info(None))
+        self.assertIsNone(parse_token_info({}))
+
+    def test_parse_megafilter_pools(self):
+        rows = [{"id": "solana_abc", "type": "pool",
+                 "attributes": {"name": "QI / SOL", "fdv_usd": "1393545.5",
+                                "reserve_in_usd": "134087.8",
+                                "volume_usd": {"h24": "50000"},
+                                "dex_id": "raydium"},
+                 "relationships": {"base_token": {"data": {"id": "solana_MINT123",
+                                                           "type": "token"}}}},
+                {"id": "solana_nope", "type": "pool", "attributes": {},
+                 "relationships": {}}]
+        out = parse_megafilter_pools(rows)
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["mint"], "MINT123")
+        self.assertEqual(out[0]["fdv_usd"], "1393545.5")
+        self.assertEqual(out[0]["volume_24h_usd"], 50000.0)
+
+    def test_concentration_now_differentiates(self):
+        # Same token, unknown concentration vs a real 46% top holder
+        # (ZEREBRO, Pro top_holders, 3 Dec 2026): the real figure must
+        # score strictly lower, with concentration at 20, not neutral 50.
+        t = load_fixture()["tokens"][0]
+        unknown = score_token(t["market"], t["volatility_7d_pct"],
+                              {**t["chain"], "top_holder_pct": None,
+                               "top5_share_pct": None})
+        concentrated = score_token(t["market"], t["volatility_7d_pct"],
+                                   {**t["chain"], "top_holder_pct": 46.0,
+                                    "top5_share_pct": 63.3})
+        self.assertEqual(unknown["components"]["concentration"], 50.0)
+        self.assertEqual(concentrated["components"]["concentration"], 20.0)
+        self.assertLess(concentrated["score"], unknown["score"])
+        self.assertTrue(any("46.0%" in r for r in concentrated["reasons"]))
+        self.assertTrue(any("top 5 holders own 63.3%" in r
+                            for r in concentrated["reasons"]))
+
+    def test_honeypot_flag_penalises_mint_safety(self):
+        t = load_fixture()["tokens"][0]
+        clean = score_token(t["market"], t["volatility_7d_pct"], t["chain"])
+        flagged = score_token(t["market"], t["volatility_7d_pct"],
+                              {**t["chain"], "honeypot": "yes"})
+        self.assertLess(flagged["components"]["mint_safety"],
+                        clean["components"]["mint_safety"])
+        self.assertTrue(any("honeypot" in r for r in flagged["reasons"]))
 
 
 if __name__ == "__main__":

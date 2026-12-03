@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:22:17.047933+00:00",
+  "generated_at": "2026-12-03T16:45:58.116710+00:00",
   "mode": "offline-fixture",
   "source_note": "SAMPLE DATA \u2014 fixture, not live prices",
   "tokens": [
@@ -24,18 +24,20 @@
       "onchain_pools": null,
       "symbol": "SAFE",
       "volatility_7d_pct": 4.2,
-      "score": 91.7,
+      "score": 83.7,
       "verdict": "WATCH",
       "components": {
         "size": 90.0,
         "stability_7d": 90.0,
         "momentum_24h": 91.6,
         "concentration": 90.0,
-        "mint_safety": 100.0
+        "mint_safety": 100.0,
+        "liquidity": 50.0
       },
       "reasons": [
         "mint authority renounced \u2014 supply cannot be inflated",
-        "no freeze authority \u2014 holders cannot be frozen"
+        "no freeze authority \u2014 holders cannot be frozen",
+        "onchain pool liquidity unknown (GeckoTerminal unavailable)"
       ]
     },
     {
@@ -59,14 +61,15 @@
       "onchain_pools": null,
       "symbol": "RISK",
       "volatility_7d_pct": 28.5,
-      "score": 14.3,
+      "score": 21.0,
       "verdict": "AVOID",
       "components": {
         "size": 15.0,
         "stability_7d": 20.0,
         "momentum_24h": 10.4,
         "concentration": 20.0,
-        "mint_safety": 0.0
+        "mint_safety": 0.0,
+        "liquidity": 50.0
       },
       "reasons": [
         "micro-cap $3,000,000 \u2014 thin, easy to move",
@@ -74,8 +77,10 @@
         "7d volatility 28.5% \u2014 very choppy",
         "24h move -22.4% \u2014 sharp move, verify the cause",
         "top holder owns 42.0% of supply \u2014 concentrated",
+        "top 5 holders own 71.0% of supply",
         "mint authority still live \u2014 new tokens can be minted",
         "freeze authority live \u2014 accounts can be frozen",
+        "onchain pool liquidity unknown (GeckoTerminal unavailable)",
         "24h volume $9,000,000 exceeds market cap \u2014 wash/rotation risk"
       ]
     }
