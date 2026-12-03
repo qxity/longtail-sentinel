@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-03T15:22:17.047933+00:00",
+  "mode": "offline-fixture",
+  "source_note": "SAMPLE DATA \u2014 fixture, not live prices",
+  "tokens": [
+    {
+      "chain": {
+        "freeze_authority": null,
+        "mint_authority": null,
+        "supply": 64000000,
+        "top5_share_pct": 18.0,
+        "top_holder_pct": 6.0
+      },
+      "id": "sample-safe",
+      "market": {
+        "current_price": 12.5,
+        "fully_diluted_valuation": 1000000000,
+        "market_cap": 800000000,
+        "price_change_percentage_24h": 2.1,
+        "total_volume": 40000000
+      },
+      "mint": "So11111111111111111111111111111111111111112",
+      "name": "Sample Safe",
+      "onchain_pools": null,
+      "symbol": "SAFE",
+      "volatility_7d_pct": 4.2,
+      "score": 91.7,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 90.0,
+        "momentum_24h": 91.6,
+        "concentration": 90.0,
+        "mint_safety": 100.0
+      },
+      "reasons": [
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "chain": {
+        "freeze_authority": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "mint_authority": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "supply": 750000000,
+        "top5_share_pct": 71.0,
+        "top_holder_pct": 42.0
+      },
+      "id": "sample-risky",
+      "market": {
+        "current_price": 0.004,
+        "fully_diluted_valuation": 40000000,
+        "market_cap": 3000000,
+        "price_change_percentage_24h": -22.4,
+        "total_volume": 9000000
+      },
+      "mint": "So11111111111111111111111111111111111111112",
+      "name": "Sample Risky",
+      "onchain_pools": null,
+      "symbol": "RISK",
+      "volatility_7d_pct": 28.5,
+      "score": 14.3,
+      "verdict": "AVOID",
+      "components": {
+        "size": 15.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 10.4,
+        "concentration": 20.0,
+        "mint_safety": 0.0
+      },
+      "reasons": [
+        "micro-cap $3,000,000 \u2014 thin, easy to move",
+        "only 8% of FDV circulating \u2014 unlock overhang",
+        "7d volatility 28.5% \u2014 very choppy",
+        "24h move -22.4% \u2014 sharp move, verify the cause",
+        "top holder owns 42.0% of supply \u2014 concentrated",
+        "mint authority still live \u2014 new tokens can be minted",
+        "freeze authority live \u2014 accounts can be frozen",
+        "24h volume $9,000,000 exceeds market cap \u2014 wash/rotation risk"
+      ]
+    }
+  ]
+}

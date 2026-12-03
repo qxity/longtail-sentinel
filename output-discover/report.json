@@ -1,0 +1,1086 @@
+{
+  "generated_at": "2026-12-03T15:51:00.090302+00:00",
+  "mode": "live",
+  "coingecko": "free-public",
+  "liquidity_source": "geckoterminal-free",
+  "discovered": [
+    {
+      "id": "frax-share",
+      "symbol": "frax",
+      "name": "Frax (prev. FXS)",
+      "market_cap": 21565273,
+      "total_volume": 281104
+    },
+    {
+      "id": "openai-republic-pre-ipo",
+      "symbol": "preopai",
+      "name": "OpenAI (Republic Pre-IPO)",
+      "market_cap": 21230869,
+      "total_volume": 835743
+    },
+    {
+      "id": "magic-eden",
+      "symbol": "me",
+      "name": "Magic Eden",
+      "market_cap": 20889282,
+      "total_volume": 3285538
+    },
+    {
+      "id": "neet",
+      "symbol": "neet",
+      "name": "Not in Employment, Education, or Training",
+      "market_cap": 20667601,
+      "total_volume": 1381472
+    },
+    {
+      "id": "quantus",
+      "symbol": "qtc",
+      "name": "Quantus",
+      "market_cap": 20586391,
+      "total_volume": 18391898
+    },
+    {
+      "id": "zylo-ecosystem",
+      "symbol": "zylo",
+      "name": "Zylo Ecosystem",
+      "market_cap": 20572946,
+      "total_volume": 127764
+    },
+    {
+      "id": "home",
+      "symbol": "home",
+      "name": "HOME",
+      "market_cap": 18700368,
+      "total_volume": 2836944
+    },
+    {
+      "id": "carv",
+      "symbol": "carv",
+      "name": "CARV",
+      "market_cap": 17514689,
+      "total_volume": 997776
+    }
+  ],
+  "tokens": [
+    {
+      "id": "zerebro",
+      "symbol": "ZEREBRO",
+      "name": "Zerebro",
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "market": {
+        "current_price": 0.02088109,
+        "market_cap": 20888246,
+        "fully_diluted_valuation": 20888246,
+        "total_volume": 4434726,
+        "price_change_percentage_24h": 0.07055
+      },
+      "volatility_7d_pct": 8.7,
+      "chain": {
+        "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+        "supply": 999945506.453715,
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "ZEREBRO / SOL",
+        "reserve_usd": "2065028.1411",
+        "volume_24h_usd": "188406.573500074"
+      },
+      "liquidity": {
+        "reserve_usd": 1496657.5399452613,
+        "volume_24h_usd": 188640.969546861,
+        "fdv_usd": "20740753.3627569",
+        "market_cap_usd": "20740753.3627569",
+        "price_usd": "0.02074188366",
+        "coingecko_coin_id": "zerebro",
+        "symbol": "ZEREBRO",
+        "name": "zerebro"
+      },
+      "score": 85.0,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 70.0,
+        "momentum_24h": 99.7,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 90.0
+      },
+      "reasons": [
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "id": "zylo-ecosystem",
+      "symbol": "ZYLO",
+      "name": "Zylo Ecosystem",
+      "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
+      "market": {
+        "current_price": 0.02454236,
+        "market_cap": 20563110,
+        "fully_diluted_valuation": 21410951,
+        "total_volume": 127813,
+        "price_change_percentage_24h": 0.56848
+      },
+      "volatility_7d_pct": 2.15,
+      "chain": {
+        "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
+        "supply": 872444175.5441788,
+        "decimals": 9,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "ZYLO / USDT",
+        "reserve_usd": "42459.1912",
+        "volume_24h_usd": "1068.5360152576"
+      },
+      "liquidity": {
+        "reserve_usd": 34728.34702071512,
+        "volume_24h_usd": 1068.5360152576,
+        "fdv_usd": "21019507.5888464",
+        "market_cap_usd": "20187167.3568798",
+        "price_usd": "0.02409266768",
+        "coingecko_coin_id": "zylo-ecosystem",
+        "symbol": "ZYLO",
+        "name": "Zylo Ecosystem"
+      },
+      "score": 79.7,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 90.0,
+        "momentum_24h": 97.7,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 45.0
+      },
+      "reasons": [
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "thin pool reserves $34,728 \u2014 price moves easily"
+      ]
+    },
+    {
+      "id": "neet",
+      "symbol": "NEET",
+      "name": "Not in Employment, Education, or Training",
+      "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+      "market": {
+        "current_price": 0.02067781,
+        "market_cap": 20671032,
+        "fully_diluted_valuation": 20671032,
+        "total_volume": 1353865,
+        "price_change_percentage_24h": -7.24871
+      },
+      "volatility_7d_pct": 15.75,
+      "chain": {
+        "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+        "supply": 999745768.308085,
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "neet / SOL",
+        "reserve_usd": "1215092.174",
+        "volume_24h_usd": "542752.578311938"
+      },
+      "liquidity": {
+        "reserve_usd": 1108825.6836201397,
+        "volume_24h_usd": 853778.426146987,
+        "fdv_usd": "20716170.6909909",
+        "market_cap_usd": "20716170.6909909",
+        "price_usd": "0.02072143874",
+        "coingecko_coin_id": "neet",
+        "symbol": "neet",
+        "name": "NotInEmploymentEducationTraining"
+      },
+      "score": 75.7,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 45.0,
+        "momentum_24h": 71.0,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 90.0
+      },
+      "reasons": [
+        "7d volatility 15.8% \u2014 choppy",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "id": "carv",
+      "symbol": "CARV",
+      "name": "CARV",
+      "mint": "AFJtnuqGMaj5jAo6Pwxo28r1f7XAXXTSA8q3rG3q8b4A",
+      "market": {
+        "current_price": 0.02355499,
+        "market_cap": 17544000,
+        "fully_diluted_valuation": 23529232,
+        "total_volume": 1012139,
+        "price_change_percentage_24h": 0.10254
+      },
+      "volatility_7d_pct": 9.14,
+      "chain": {
+        "mint": "AFJtnuqGMaj5jAo6Pwxo28r1f7XAXXTSA8q3rG3q8b4A",
+        "mint_authority": "B5rkCehYe9DE7XJjTsSnRWd9ST8Xhv9DL5YfQ4HVHmSN",
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "CARV / USDC",
+        "reserve_usd": "397138.8141",
+        "volume_24h_usd": "0.0"
+      },
+      "liquidity": {
+        "reserve_usd": 183696.5140165416,
+        "volume_24h_usd": 0.0,
+        "fdv_usd": null,
+        "market_cap_usd": null,
+        "price_usd": null,
+        "coingecko_coin_id": "carv",
+        "symbol": "CARV",
+        "name": "CARV"
+      },
+      "score": 73.4,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 70.0,
+        "momentum_24h": 99.6,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 70.0
+      },
+      "reasons": [
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority still live \u2014 new tokens can be minted",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "id": "magic-eden",
+      "symbol": "ME",
+      "name": "Magic Eden",
+      "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+      "market": {
+        "current_price": 0.03277756,
+        "market_cap": 20888808,
+        "fully_diluted_valuation": 32798976,
+        "total_volume": 3285766,
+        "price_change_percentage_24h": -2.0224
+      },
+      "volatility_7d_pct": 13.81,
+      "chain": {
+        "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+        "supply": 999989736.78521,
+        "decimals": 6,
+        "mint_authority": "unknown",
+        "freeze_authority": "unknown",
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "ME / USDC",
+        "reserve_usd": "306285.7664",
+        "volume_24h_usd": "63763.6090294874"
+      },
+      "liquidity": {
+        "reserve_usd": 539033.3181241556,
+        "volume_24h_usd": 63840.4713899802,
+        "fdv_usd": "32767312.5365448",
+        "market_cap_usd": "20868642.2223086",
+        "price_usd": "0.03276764884",
+        "coingecko_coin_id": "magic-eden",
+        "symbol": "ME",
+        "name": "Magic Eden"
+      },
+      "score": 71.3,
+      "verdict": "WATCH",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 45.0,
+        "momentum_24h": 91.9,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 90.0
+      },
+      "reasons": [
+        "7d volatility 13.8% \u2014 choppy",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint/freeze authority unknown (Solana RPC unavailable)"
+      ]
+    },
+    {
+      "id": "anonymous-cat",
+      "symbol": "ZCAT",
+      "name": "Anonymous Cat",
+      "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+      "market": {
+        "current_price": 0.02135928,
+        "market_cap": 20606315,
+        "fully_diluted_valuation": 20606315,
+        "total_volume": 3005880,
+        "price_change_percentage_24h": 14.01834
+      },
+      "volatility_7d_pct": 19.08,
+      "chain": {
+        "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+        "supply": 965336425.4706833,
+        "decimals": 9,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "ZEC / ZCAT",
+        "reserve_usd": "650707.9034",
+        "volume_24h_usd": "1050123.12117631"
+      },
+      "liquidity": {
+        "reserve_usd": 477356.41386842774,
+        "volume_24h_usd": 1579240.77135592,
+        "fdv_usd": "22874255.0098849",
+        "market_cap_usd": "22874413.1830906",
+        "price_usd": "0.02369558151",
+        "coingecko_coin_id": "anonymous-cat",
+        "symbol": "ZCAT",
+        "name": "Anonymous Cat"
+      },
+      "score": 67.6,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 45.0,
+        "momentum_24h": 43.9,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 70.0
+      },
+      "reasons": [
+        "7d volatility 19.1% \u2014 choppy",
+        "24h move +14.0% \u2014 notable",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "id": "dogelon-mars",
+      "symbol": "ELON",
+      "name": "Dogelon Mars",
+      "mint": "7ZCm8WBN9aLa3o47SoYctU6iLdj7wkGG5SV2hE5CgtD5",
+      "market": {
+        "current_price": 1.4998e-08,
+        "market_cap": 14996158,
+        "fully_diluted_valuation": 14996158,
+        "total_volume": 3190347,
+        "price_change_percentage_24h": -3.27476
+      },
+      "volatility_7d_pct": 10.61,
+      "chain": {
+        "mint": "7ZCm8WBN9aLa3o47SoYctU6iLdj7wkGG5SV2hE5CgtD5",
+        "supply": 11993442728495.055,
+        "decimals": 4,
+        "mint_authority": "unknown",
+        "freeze_authority": "unknown",
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "ELON / SOL",
+        "reserve_usd": "46036.1297",
+        "volume_24h_usd": "6347.7861771425"
+      },
+      "liquidity": {
+        "reserve_usd": 218505.68968427708,
+        "volume_24h_usd": 6583.86714118748,
+        "fdv_usd": "175825.776224892",
+        "market_cap_usd": "14660158.9055951",
+        "price_usd": "0.00000001466015891",
+        "coingecko_coin_id": "dogelon-mars",
+        "symbol": "ELON",
+        "name": "Dogelon (Wormhole)"
+      },
+      "score": 66.5,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 45.0,
+        "momentum_24h": 86.9,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 70.0
+      },
+      "reasons": [
+        "7d volatility 10.6% \u2014 choppy",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint/freeze authority unknown (Solana RPC unavailable)"
+      ]
+    },
+    {
+      "id": "openai-republic-pre-ipo",
+      "symbol": "PREOPAI",
+      "name": "OpenAI (Republic Pre-IPO)",
+      "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
+      "market": {
+        "current_price": 728.36,
+        "market_cap": 21208655,
+        "fully_diluted_valuation": 21208655,
+        "total_volume": 834950,
+        "price_change_percentage_24h": -2.07121
+      },
+      "volatility_7d_pct": 4.27,
+      "chain": {
+        "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
+        "supply": 29082.0,
+        "decimals": 2,
+        "mint_authority": "D4zEFoFmzUBpzAcuRfXGA2X2QcZNuGQYwbDFWDRwXzN5",
+        "freeze_authority": "D4zEFoFmzUBpzAcuRfXGA2X2QcZNuGQYwbDFWDRwXzN5",
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": null,
+      "liquidity": {
+        "reserve_usd": null,
+        "volume_24h_usd": null,
+        "fdv_usd": null,
+        "market_cap_usd": null,
+        "price_usd": null,
+        "coingecko_coin_id": "openai-republic-pre-ipo",
+        "symbol": "PREOPAI",
+        "name": "preOPAI - Powered by Republic for the Bitget Exchange"
+      },
+      "score": 64.8,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 90.0,
+        "momentum_24h": 91.7,
+        "concentration": 50.0,
+        "mint_safety": 0.0,
+        "liquidity": 50.0
+      },
+      "reasons": [
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority still live \u2014 new tokens can be minted",
+        "freeze authority live \u2014 accounts can be frozen",
+        "onchain pool liquidity unknown (GeckoTerminal unavailable)"
+      ]
+    },
+    {
+      "id": "home",
+      "symbol": "HOME",
+      "name": "HOME",
+      "mint": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
+      "market": {
+        "current_price": 0.0042724,
+        "market_cap": 18688468,
+        "fully_diluted_valuation": 42708687,
+        "total_volume": 2890738,
+        "price_change_percentage_24h": -1.09457
+      },
+      "volatility_7d_pct": 7.16,
+      "chain": {
+        "mint": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
+        "supply": 3030334209.5334845,
+        "decimals": 9,
+        "mint_authority": "CBWft1bvyCX3UEVtN4FQMfYSAUoUVY7VCz9vK1mXo6rR",
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "HOME / USDC",
+        "reserve_usd": "66216.2705",
+        "volume_24h_usd": "0.0"
+      },
+      "liquidity": {
+        "reserve_usd": 36592.883271886225,
+        "volume_24h_usd": 0.0,
+        "fdv_usd": null,
+        "market_cap_usd": null,
+        "price_usd": null,
+        "coingecko_coin_id": "home",
+        "symbol": "HOME",
+        "name": "Home"
+      },
+      "score": 64.8,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 75.0,
+        "stability_7d": 70.0,
+        "momentum_24h": 95.6,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 45.0
+      },
+      "reasons": [
+        "only 44% of FDV circulating \u2014 unlock overhang",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority still live \u2014 new tokens can be minted",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "thin pool reserves $36,593 \u2014 price moves easily"
+      ]
+    },
+    {
+      "id": "frax-share",
+      "symbol": "FRAX",
+      "name": "Frax (prev. FXS)",
+      "mint": "6LX8BhMQ4Sy2otmAWj7Y5sKd9YTVVUgfMsBzT6B9W7ct",
+      "market": {
+        "current_price": 0.186855,
+        "market_cap": 21569902,
+        "fully_diluted_valuation": 26727911,
+        "total_volume": 281000,
+        "price_change_percentage_24h": -2.86021
+      },
+      "volatility_7d_pct": 5.72,
+      "chain": {
+        "mint": "6LX8BhMQ4Sy2otmAWj7Y5sKd9YTVVUgfMsBzT6B9W7ct",
+        "supply": 734.49218776,
+        "decimals": 8,
+        "mint_authority": "BCD75RNBHrJJpW4dXVagL5mPjzRLnVZq4YirJdjEYMV7",
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "FXS / USDC",
+        "reserve_usd": "0.7582",
+        "volume_24h_usd": "0.0"
+      },
+      "liquidity": {
+        "reserve_usd": 3.9395141661682853,
+        "volume_24h_usd": 0.0,
+        "fdv_usd": "488.5117983802",
+        "market_cap_usd": "76754665.1294118",
+        "price_usd": "0.6651014218",
+        "coingecko_coin_id": "frax-share",
+        "symbol": "FXS",
+        "name": "Frax Share (Wormhole)"
+      },
+      "score": 61.8,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 70.0,
+        "momentum_24h": 88.6,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 20.0
+      },
+      "reasons": [
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority still live \u2014 new tokens can be minted",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "very thin pool reserves $4 \u2014 easy to move / rug risk"
+      ]
+    },
+    {
+      "id": "metaplex",
+      "symbol": "MPLX",
+      "name": "Metaplex",
+      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+      "market": {
+        "current_price": 0.04659595,
+        "market_cap": 21927958,
+        "fully_diluted_valuation": 46595952,
+        "total_volume": 2170977,
+        "price_change_percentage_24h": -8.7108
+      },
+      "volatility_7d_pct": 21.64,
+      "chain": {
+        "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+        "supply": 999981274.160325,
+        "decimals": 6,
+        "mint_authority": "BHkk3RTd4Ue6JnqXpa9QHTXbn575ycR8hxVmYx4E254k",
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "MPLX / SOL",
+        "reserve_usd": "1924978.6261",
+        "volume_24h_usd": "638193.574600427"
+      },
+      "liquidity": {
+        "reserve_usd": 1304628.294141144,
+        "volume_24h_usd": 1200664.88234848,
+        "fdv_usd": "46476035.1466079",
+        "market_cap_usd": "21871935.2260971",
+        "price_usd": "0.04647690547",
+        "coingecko_coin_id": "metaplex",
+        "symbol": "MPLX",
+        "name": "Metaplex Token"
+      },
+      "score": 59.3,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 75.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 65.2,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 90.0
+      },
+      "reasons": [
+        "only 47% of FDV circulating \u2014 unlock overhang",
+        "7d volatility 21.6% \u2014 very choppy",
+        "24h move -8.7% \u2014 notable",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority still live \u2014 new tokens can be minted",
+        "no freeze authority \u2014 holders cannot be frozen"
+      ]
+    },
+    {
+      "id": "stonk-3",
+      "symbol": "STONK",
+      "name": "Stonk",
+      "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "market": {
+        "current_price": 0.060042,
+        "market_cap": 45803064,
+        "fully_diluted_valuation": 45803064,
+        "total_volume": 30697956,
+        "price_change_percentage_24h": 29.05323
+      },
+      "volatility_7d_pct": 41.28,
+      "chain": {
+        "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+        "supply": 762627099.4264644,
+        "decimals": 9,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "STONK / SOL",
+        "reserve_usd": "595563.9832",
+        "volume_24h_usd": "10844537.3821604"
+      },
+      "liquidity": {
+        "reserve_usd": 2611284.001202615,
+        "volume_24h_usd": 32507643.9244773,
+        "fdv_usd": "46656047.8359457",
+        "market_cap_usd": "46667065.3719116",
+        "price_usd": "0.06117459337",
+        "coingecko_coin_id": "stonk-3",
+        "symbol": "STONK",
+        "name": "STONK"
+      },
+      "score": 58.0,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 0,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 80.0
+      },
+      "reasons": [
+        "7d volatility 41.3% \u2014 very choppy",
+        "24h move +29.1% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "24h volume $32,507,644 is >5x pool reserves \u2014 rotation/wash risk"
+      ]
+    },
+    {
+      "id": "claudia-2",
+      "symbol": "CLAUDIA",
+      "name": "Claudia",
+      "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "market": {
+        "current_price": 0.01115875,
+        "market_cap": 10551999,
+        "fully_diluted_valuation": 10551999,
+        "total_volume": 5613624,
+        "price_change_percentage_24h": -22.27663
+      },
+      "volatility_7d_pct": 69.99,
+      "chain": {
+        "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+        "supply": 946211793.58626,
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "CLAUDIA / SOL",
+        "reserve_usd": "506197.7535",
+        "volume_24h_usd": "2610134.23554893"
+      },
+      "liquidity": {
+        "reserve_usd": 383073.2704135019,
+        "volume_24h_usd": 4455070.83483478,
+        "fdv_usd": "10566610.6169598",
+        "market_cap_usd": "10566610.6169598",
+        "price_usd": "0.0111672785",
+        "coingecko_coin_id": "claudia-2",
+        "symbol": "CLAUDIA",
+        "name": "Claudia"
+      },
+      "score": 55.6,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 10.9,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 60.0
+      },
+      "reasons": [
+        "7d volatility 70.0% \u2014 very choppy",
+        "24h move -22.3% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "24h volume $4,455,071 is >5x pool reserves \u2014 rotation/wash risk"
+      ]
+    },
+    {
+      "id": "super-inu-2",
+      "symbol": "SI",
+      "name": "Super Inu",
+      "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+      "market": {
+        "current_price": 0.01996302,
+        "market_cap": 19791529,
+        "fully_diluted_valuation": 19791529,
+        "total_volume": 6027253,
+        "price_change_percentage_24h": 31.24882
+      },
+      "volatility_7d_pct": 42.96,
+      "chain": {
+        "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+        "supply": 994006274.912123,
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "SI / NVDAx",
+        "reserve_usd": "563883.8548",
+        "volume_24h_usd": "1785539.73704043"
+      },
+      "liquidity": {
+        "reserve_usd": 389039.49814560934,
+        "volume_24h_usd": 3918695.89767919,
+        "fdv_usd": "19810635.8486482",
+        "market_cap_usd": "19810723.5663703",
+        "price_usd": "0.01993000893",
+        "coingecko_coin_id": "super-inu-2",
+        "symbol": "SI",
+        "name": "Super Inu"
+      },
+      "score": 54.0,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 90.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 0,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 60.0
+      },
+      "reasons": [
+        "7d volatility 43.0% \u2014 very choppy",
+        "24h move +31.2% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "24h volume $3,918,696 is >5x pool reserves \u2014 rotation/wash risk"
+      ]
+    },
+    {
+      "id": "jellykit",
+      "symbol": "JELLYKIT",
+      "name": "Jellykit",
+      "mint": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
+      "market": {
+        "current_price": 0.00018162,
+        "market_cap": 174810,
+        "fully_diluted_valuation": 174810,
+        "total_volume": 1069577,
+        "price_change_percentage_24h": null
+      },
+      "volatility_7d_pct": 60.36,
+      "chain": {
+        "mint": "As3rxG4S3zAfWiKfxdJmZNP2YERkif94yio9MZ7Jpump",
+        "supply": 962528296.304318,
+        "decimals": 6,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "Jellykit / SOL",
+        "reserve_usd": "37578.073",
+        "volume_24h_usd": "2068175.47523522"
+      },
+      "liquidity": {
+        "reserve_usd": 25361.250307149396,
+        "volume_24h_usd": 2998527.61179761,
+        "fdv_usd": "173242.699130945",
+        "market_cap_usd": "173242.699130945",
+        "price_usd": "0.0001799871233",
+        "coingecko_coin_id": "jellykit",
+        "symbol": "Jellykit",
+        "name": "Jellykit"
+      },
+      "score": 52.0,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 30.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 100,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 35.0
+      },
+      "reasons": [
+        "micro-cap $174,810 \u2014 thin, easy to move",
+        "7d volatility 60.4% \u2014 very choppy",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "thin pool reserves $25,361 \u2014 price moves easily",
+        "24h volume $2,998,528 is >5x pool reserves \u2014 rotation/wash risk",
+        "24h volume $1,069,577 exceeds market cap \u2014 wash/rotation risk"
+      ]
+    },
+    {
+      "id": "quantus",
+      "symbol": "QTC",
+      "name": "Quantus",
+      "mint": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
+      "market": {
+        "current_price": 54.24,
+        "market_cap": 20523901,
+        "fully_diluted_valuation": 316225271,
+        "total_volume": 18370643,
+        "price_change_percentage_24h": 119.4953
+      },
+      "volatility_7d_pct": 50.4,
+      "chain": {
+        "mint": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
+        "supply": 37788.103670226,
+        "decimals": 9,
+        "mint_authority": "unknown",
+        "freeze_authority": "unknown",
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "QTC / USDC",
+        "reserve_usd": "1581716.084",
+        "volume_24h_usd": "7424454.32264385"
+      },
+      "liquidity": {
+        "reserve_usd": 1201117.4032020613,
+        "volume_24h_usd": 10520592.6303352,
+        "fdv_usd": "2053377.28184574",
+        "market_cap_usd": "20697803.7601415",
+        "price_usd": "54.7250306319",
+        "coingecko_coin_id": "quantus",
+        "symbol": "QTC",
+        "name": "Quantus"
+      },
+      "score": 47.5,
+      "verdict": "CAUTION",
+      "components": {
+        "size": 75.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 0,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 80.0
+      },
+      "reasons": [
+        "only 6% of FDV circulating \u2014 unlock overhang",
+        "7d volatility 50.4% \u2014 very choppy",
+        "24h move +119.5% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint/freeze authority unknown (Solana RPC unavailable)",
+        "24h volume $10,520,593 is >5x pool reserves \u2014 rotation/wash risk"
+      ]
+    },
+    {
+      "id": "bless-2",
+      "symbol": "BLESS",
+      "name": "Bless",
+      "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+      "market": {
+        "current_price": 0.01183248,
+        "market_cap": 21791477,
+        "fully_diluted_valuation": 118324283,
+        "total_volume": 6479310,
+        "price_change_percentage_24h": -24.35058
+      },
+      "volatility_7d_pct": 28.95,
+      "chain": {
+        "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+        "supply": 9999959766.162733,
+        "decimals": 9,
+        "mint_authority": null,
+        "freeze_authority": null,
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "BLESS / SOL",
+        "reserve_usd": "1782.5109",
+        "volume_24h_usd": "1467.0435269301"
+      },
+      "liquidity": {
+        "reserve_usd": 5297.392813294297,
+        "volume_24h_usd": 2480.5425100106,
+        "fdv_usd": "112548874.314722",
+        "market_cap_usd": "20727834.4194112",
+        "price_usd": "0.01125493271",
+        "coingecko_coin_id": "bless-2",
+        "symbol": "BLESS",
+        "name": "Bless Token"
+      },
+      "score": 43.4,
+      "verdict": "AVOID",
+      "components": {
+        "size": 75.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 2.6,
+        "concentration": 50.0,
+        "mint_safety": 100.0,
+        "liquidity": 20.0
+      },
+      "reasons": [
+        "only 18% of FDV circulating \u2014 unlock overhang",
+        "7d volatility 28.9% \u2014 very choppy",
+        "24h move -24.4% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint authority renounced \u2014 supply cannot be inflated",
+        "no freeze authority \u2014 holders cannot be frozen",
+        "very thin pool reserves $5,297 \u2014 easy to move / rug risk"
+      ]
+    },
+    {
+      "id": "pqc-market",
+      "symbol": "PQC",
+      "name": "PQC",
+      "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+      "market": {
+        "current_price": 0.00054247,
+        "market_cap": 518946,
+        "fully_diluted_valuation": 518946,
+        "total_volume": 3580553,
+        "price_change_percentage_24h": 1730.0246
+      },
+      "volatility_7d_pct": 332.81,
+      "chain": {
+        "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+        "supply": 956637679.000285,
+        "decimals": 6,
+        "mint_authority": "unknown",
+        "freeze_authority": "unknown",
+        "concentration_source": "unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this)",
+        "top_holder_pct": null,
+        "top5_share_pct": null
+      },
+      "onchain_pools": {
+        "dex": null,
+        "name": "PQC / SOL",
+        "reserve_usd": "81789.3394",
+        "volume_24h_usd": "2376887.10790799"
+      },
+      "liquidity": {
+        "reserve_usd": 43458.26790534154,
+        "volume_24h_usd": 2552320.22001014,
+        "fdv_usd": "501807.083058118",
+        "market_cap_usd": "501807.083639144",
+        "price_usd": "0.0005245529149",
+        "coingecko_coin_id": "pqc-market",
+        "symbol": "PQC",
+        "name": "pqc.market"
+      },
+      "score": 29.5,
+      "verdict": "AVOID",
+      "components": {
+        "size": 30.0,
+        "stability_7d": 20.0,
+        "momentum_24h": 0,
+        "concentration": 50.0,
+        "mint_safety": 50.0,
+        "liquidity": 35.0
+      },
+      "reasons": [
+        "micro-cap $518,946 \u2014 thin, easy to move",
+        "7d volatility 332.8% \u2014 very choppy",
+        "24h move +1730.0% \u2014 sharp move, verify the cause",
+        "holder concentration unknown (unavailable \u2014 public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))",
+        "mint/freeze authority unknown (Solana RPC unavailable)",
+        "thin pool reserves $43,458 \u2014 price moves easily",
+        "24h volume $2,552,320 is >5x pool reserves \u2014 rotation/wash risk",
+        "24h volume $3,580,553 exceeds market cap \u2014 wash/rotation risk"
+      ]
+    }
+  ]
+}

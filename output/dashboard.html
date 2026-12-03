@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset=utf-8>
+<title>LongTail Sentinel — Solana long-tail screen 2026-12-03</title>
+<style>body{font-family:system-ui,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#111}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left}
+.badge{padding:3px 8px;border-radius:999px;color:#fff}.watch{background:#15803d}.caution{background:#b45309}.avoid{background:#b91c1c}
+.muted{color:#666;font-size:.85em}footer{color:#666;font-size:.85em;margin-top:24px}</style></head>
+<body><h1>🛰️ LongTail Sentinel</h1>
+<p>Due-diligence screen for Solana long-tail tokens. Every figure below comes from
+live CoinGecko + GeckoTerminal + Solana RPC data — nothing invented. Pool reserve is
+total DEX liquidity from GeckoTerminal (free, no key). Generated 2026-12-03 16:01 UTC.</p>
+<table><tr><th>Token</th><th>Price</th><th>24h</th><th>Market cap</th><th>Pool reserve</th><th>7d vol</th><th>Verdict</th></tr><tr><td><b>ZEREBRO</b><br><span class=muted>Zerebro</span></td>
+        <td>$0.0208</td>
+        <td>-0.1%</td>
+        <td>$20,810,562</td>
+        <td>$1,499,201</td>
+        <td>8.7%</td>
+        <td><span class="badge watch">WATCH 84.9</span></td></tr><tr><td><b>ZCAT</b><br><span class=muted>Anonymous Cat</span></td>
+        <td>$0.0208</td>
+        <td>+7.7%</td>
+        <td>$20,080,893</td>
+        <td>$479,269</td>
+        <td>18.93%</td>
+        <td><span class="badge watch">WATCH 71.4</span></td></tr><tr><td><b>ELON</b><br><span class=muted>Dogelon Mars</span></td>
+        <td>$0.00000002</td>
+        <td>-3.1%</td>
+        <td>$15,023,611</td>
+        <td>$218,793</td>
+        <td>10.57%</td>
+        <td><span class="badge caution">CAUTION 66.7</span></td></tr><tr><td><b>MPLX</b><br><span class=muted>Metaplex</span></td>
+        <td>$0.0466</td>
+        <td>-8.6%</td>
+        <td>$21,950,620</td>
+        <td>$1,310,638</td>
+        <td>21.63%</td>
+        <td><span class="badge caution">CAUTION 59.4</span></td></tr><tr><td><b>CLAUDIA</b><br><span class=muted>Claudia</span></td>
+        <td>$0.0113</td>
+        <td>-20.1%</td>
+        <td>$10,707,133</td>
+        <td>$384,542</td>
+        <td>69.84%</td>
+        <td><span class="badge caution">CAUTION 56.9</span></td></tr><tr><td><b>SI</b><br><span class=muted>Super Inu</span></td>
+        <td>$0.0194</td>
+        <td>+27.0%</td>
+        <td>$19,266,456</td>
+        <td>$375,183</td>
+        <td>43.09%</td>
+        <td><span class="badge caution">CAUTION 54.0</span></td></tr><tr><td><b>STONK</b><br><span class=muted>Stonk</span></td>
+        <td>$0.0616</td>
+        <td>+29.2%</td>
+        <td>$46,953,690</td>
+        <td>$2,640,114</td>
+        <td>40.85%</td>
+        <td><span class="badge caution">CAUTION 50.5</span></td></tr><tr><td><b>BLESS</b><br><span class=muted>Bless</span></td>
+        <td>$0.0120</td>
+        <td>-22.8%</td>
+        <td>$22,072,191</td>
+        <td>$5,297</td>
+        <td>28.72%</td>
+        <td><span class="badge avoid">AVOID 44.3</span></td></tr><tr><td><b>JELLYKIT</b><br><span class=muted>Jellykit</span></td>
+        <td>$0.00015798</td>
+        <td>—</td>
+        <td>$152,024</td>
+        <td>$24,197</td>
+        <td>61.42%</td>
+        <td><span class="badge avoid">AVOID 39.5</span></td></tr><tr><td><b>PQC</b><br><span class=muted>PQC</span></td>
+        <td>$0.0004786</td>
+        <td>+1516.0%</td>
+        <td>$457,846</td>
+        <td>$43,911</td>
+        <td>326.95%</td>
+        <td><span class="badge avoid">AVOID 37.0</span></td></tr></table>
+<h2>Decision log — why each verdict</h2><h3>ZEREBRO — WATCH (84.9/100)</h3><ul><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li></ul><h3>ZCAT — WATCH (71.4/100)</h3><ul><li>7d volatility 18.9% — choppy</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li></ul><h3>ELON — CAUTION (66.7/100)</h3><ul><li>7d volatility 10.6% — choppy</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority still live — new tokens can be minted</li><li>no freeze authority — holders cannot be frozen</li></ul><h3>MPLX — CAUTION (59.4/100)</h3><ul><li>only 47% of FDV circulating — unlock overhang</li><li>7d volatility 21.6% — very choppy</li><li>24h move -8.6% — notable</li><li>holder concentration unknown (public RPC throttles getTokenLargestAccounts)</li><li>mint/freeze authority unknown (Solana RPC unavailable)</li></ul><h3>CLAUDIA — CAUTION (56.9/100)</h3><ul><li>7d volatility 69.8% — very choppy</li><li>24h move -20.1% — sharp move, verify the cause</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li><li>24h volume $4,443,498 is >5x pool reserves — rotation/wash risk</li></ul><h3>SI — CAUTION (54.0/100)</h3><ul><li>7d volatility 43.1% — very choppy</li><li>24h move +27.0% — sharp move, verify the cause</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li><li>24h volume $3,941,630 is >5x pool reserves — rotation/wash risk</li></ul><h3>STONK — CAUTION (50.5/100)</h3><ul><li>7d volatility 40.9% — very choppy</li><li>24h move +29.2% — sharp move, verify the cause</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint/freeze authority unknown (Solana RPC unavailable)</li><li>24h volume $32,588,263 is >5x pool reserves — rotation/wash risk</li></ul><h3>BLESS — AVOID (44.3/100)</h3><ul><li>only 18% of FDV circulating — unlock overhang</li><li>7d volatility 28.7% — very choppy</li><li>24h move -22.8% — sharp move, verify the cause</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li><li>very thin pool reserves $5,297 — easy to move / rug risk</li></ul><h3>JELLYKIT — AVOID (39.5/100)</h3><ul><li>micro-cap $152,024 — thin, easy to move</li><li>7d volatility 61.4% — very choppy</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint/freeze authority unknown (Solana RPC unavailable)</li><li>very thin pool reserves $24,197 — easy to move / rug risk</li><li>24h volume $2,899,354 is >5x pool reserves — rotation/wash risk</li><li>24h volume $907,308 exceeds market cap — wash/rotation risk</li></ul><h3>PQC — AVOID (37.0/100)</h3><ul><li>micro-cap $457,846 — thin, easy to move</li><li>7d volatility 326.9% — very choppy</li><li>24h move +1516.0% — sharp move, verify the cause</li><li>holder concentration unknown (unavailable — public RPC throttles getTokenLargestAccounts (a dedicated RPC endpoint fixes this))</li><li>mint authority renounced — supply cannot be inflated</li><li>no freeze authority — holders cannot be frozen</li><li>thin pool reserves $43,911 — price moves easily</li><li>24h volume $2,570,155 is >5x pool reserves — rotation/wash risk</li><li>24h volume $3,166,878 exceeds market cap — wash/rotation risk</li></ul>
+<footer>Data by CoinGecko API · Pool liquidity by GeckoTerminal (free, no key) ·
+Solana data via public JSON-RPC (read-only) ·
+LongTail Sentinel never trades, signs or moves funds.</footer></body></html>

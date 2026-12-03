@@ -1,0 +1,58 @@
+[
+  {
+    "id": "frax-share",
+    "symbol": "frax",
+    "name": "Frax (prev. FXS)",
+    "market_cap": 21565273,
+    "total_volume": 281104
+  },
+  {
+    "id": "openai-republic-pre-ipo",
+    "symbol": "preopai",
+    "name": "OpenAI (Republic Pre-IPO)",
+    "market_cap": 21230869,
+    "total_volume": 835743
+  },
+  {
+    "id": "magic-eden",
+    "symbol": "me",
+    "name": "Magic Eden",
+    "market_cap": 20889282,
+    "total_volume": 3285538
+  },
+  {
+    "id": "neet",
+    "symbol": "neet",
+    "name": "Not in Employment, Education, or Training",
+    "market_cap": 20667601,
+    "total_volume": 1381472
+  },
+  {
+    "id": "quantus",
+    "symbol": "qtc",
+    "name": "Quantus",
+    "market_cap": 20586391,
+    "total_volume": 18391898
+  },
+  {
+    "id": "zylo-ecosystem",
+    "symbol": "zylo",
+    "name": "Zylo Ecosystem",
+    "market_cap": 20572946,
+    "total_volume": 127764
+  },
+  {
+    "id": "home",
+    "symbol": "home",
+    "name": "HOME",
+    "market_cap": 18700368,
+    "total_volume": 2836944
+  },
+  {
+    "id": "carv",
+    "symbol": "carv",
+    "name": "CARV",
+    "market_cap": 17514689,
+    "total_volume": 997776
+  }
+]
