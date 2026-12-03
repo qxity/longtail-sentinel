@@ -67,7 +67,7 @@ python3 main.py        # live screen of watchlist.json (10 long-tail tokens)
 python3 main.py --discover 8   # also discover + screen 8 more long-tail tokens
 python3 main.py --top 8        # also screen 8 more top Solana-ecosystem tokens
 python3 main.py --offline      # deterministic run on the bundled fixture (no network)
-python3 -m unittest discover -s tests -v   # 12 unit tests for the scoring engine
+python3 -m unittest discover -s tests -v   # 19 unit tests for the scoring engine
 python3 shot.py                # regenerate screenshots (needs Playwright chromium)
 ```
 
@@ -169,7 +169,7 @@ main.py            # the agent: CoinGecko + GeckoTerminal clients, Solana RPC, s
 watchlist.json     # default 10-token long-tail watchlist (CoinGecko ids)
 discovered.json    # tokens found by the last --discover run (auditable selection)
 shot.py            # screenshot generator (Playwright)
-tests/             # 12 unit tests + offline fixture (deterministic)
+tests/             # 19 unit tests + offline fixture (deterministic)
 docs/VIDEO_SCRIPT.md  # 3-minute demo video script
 output/            # report.json, brief.md, dashboard.html (generated)
 output-discover/   # same, for the last --discover run
